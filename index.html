@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Based World Liberty Token Chart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+  <style>
+    body { background:#000; color:#fff; font-family:Inter, system-ui; }
+    .container { max-width:900px; margin:20px auto; padding:18px; }
+    .card { background:linear-gradient(180deg,#0b0b0b,#1a1a1f); border-radius:10px; padding:12px; box-shadow:0 4px 20px rgba(0,0,0,0.7);}
+    iframe { border:none; width:100%; border-radius:8px; }
+    .btn { display:inline-block; padding:8px 12px; margin:6px 6px 12px 0; background:rgba(255,255,255,0.1); color:#fff; text-decoration:none; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1 style="font-size:22px; font-weight:600; margin-bottom:12px;">Based World Liberty — Token Chart</h1>
+
+      <!-- Dexscreener Embed -->
+      <iframe
+        src="https://dexscreener.com/base/0x2016F630d06b61f8Ae578c85eD1fdB0D07131537?embed=1&info=1"
+        height="500"
+        title="Dexscreener token chart">
+      </iframe>
+
+      <div style="margin:12px 0;">
+        <a href="https://dexscreener.com/base/0x2016F630d06b61f8Ae578c85eD1fdB0D07131537" target="_blank" class="btn">View on Dexscreener</a>
+      </div>
+
+      <hr style="border-color: rgba(255,255,255,0.1); margin:16px 0;">
+
+      <!-- TradingView chart (replace symbol if becomes available) -->
+      <div id="tv_chart" style="height:500px; border-radius:8px;"></div>
+
+      <script>
+        // If TradingView supports your token later, replace symbol below.
+        new TradingView.widget({
+          container_id: "tv_chart",
+          width: "100%",
+          height: 500,
+          symbol: "REPLACE_WITH_TOKEN_SYMBOL",  // <-- Change this when available
+          interval: "60",
+          timezone: "Etc/UTC",
+          theme: "dark",
+          style: "1",
+          toolbar_bg: "#1a1a1f",
+          withdateranges: true,
+          hide_side_toolbar: false,
+          allow_symbol_change: true,
+          save_image: false,
+          studies: ["MACD@tv-basicstudies","RSI@tv-basicstudies"]
+        });
+      </script>
+
+      <p style="font-size:13px; color:#bbb; margin-top:14px;">
+        The default chart above comes from Dexscreener — it supports contract-based token charts. If TradingView later lists this token with a proper exchange-symbol (e.g. “BINANCE:XYZ-USDT”), you can replace the placeholder in the TradingView widget for a cleaner, interactive experience 1.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
